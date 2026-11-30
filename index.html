@@ -1243,6 +1243,7 @@
         <summary>Règles appliquées</summary>
         <ul>
           <li><b>35 h/semaine</b> : au-delà, heures supplémentaires × 1,25 converties en repos.</li>
+          <li><b>Repos comptés</b> : les heures de repos posées (journées off incluses) s’ajoutent au total de la semaine avant le calcul des heures supplémentaires, puis se déduisent du solde.</li>
           <li><b>Nuit 00h00–06h00 × 1,25</b>, calculée avant les heures supplémentaires.</li>
           <li><b>Pause retirée en priorité sur le jour</b> ; la nuit reste entière.</li>
           <li><b>Journée habituelle</b> : verte si elle correspond aux horaires définis ci-dessus, orange si elle s’en écarte, violette si du repos est posé le même jour.</li>
@@ -1628,14 +1629,14 @@
     });
     var day = Math.max(0, worked - night);
     var majorated = day + night * settings.nightCoef;
-    var basis = worked;
+    var basis = worked + restHours;
     var ot = 0;
     var credit = 0;
     if (settings.mode === 'actual'){
-      ot = Math.max(0, worked - settings.threshold);
+      ot = Math.max(0, basis - settings.threshold);
       credit = ot * settings.otCoef + night * (settings.nightCoef - 1);
     } else {
-      basis = majorated;
+      basis = majorated + restHours;
       ot = Math.max(0, basis - settings.threshold);
       credit = ot * settings.otCoef;
     }
@@ -1645,6 +1646,7 @@
       night: night,
       day: day,
       majorated: majorated,
+      rest: restHours,
       basis: basis,
       ot: ot,
       credit: credit,
@@ -1678,15 +1680,24 @@
 
   function globalSummary(shifts, rests, settings){
     var credit = 0;
-    groupByWeek(shifts).forEach(function(arr){
-      credit += computeWeek(arr, settings, 0).credit;
-    });
-    var taken = 0;
     var offDates = {};
     (shifts || []).forEach(function(s){
-      if (!s.off || !s.date) return;
-      offDates[s.date] = true;
-      taken += fullDayOffHours(s.date, settings);
+      if (s.off && s.date) offDates[s.date] = true;
+    });
+    groupByWeek(shifts).forEach(function(arr, weekKey){
+      var rest = 0;
+      (rests || []).forEach(function(r){
+        if (!r.date || offDates[r.date]) return;
+        if (weekKeyOf(r.date) === weekKey) rest += Math.max(0, Number(r.hours) || 0);
+      });
+      (arr || []).forEach(function(s){
+        if (s.off && s.date) rest += fullDayOffHours(s.date, settings);
+      });
+      credit += computeWeek(arr, settings, rest).credit;
+    });
+    var taken = 0;
+    (shifts || []).forEach(function(s){
+      if (s.off && s.date) taken += fullDayOffHours(s.date, settings);
     });
     (rests || []).forEach(function(r){
       if (offDates[r.date]) return;
@@ -2798,7 +2809,7 @@
     });
     groupByWeek(state.shifts).forEach(function(arr, weekKey){
       if (weekKey.indexOf(prefix) !== 0) return;
-      var cw = computeWeek(arr, state.settings);
+      var cw = computeWeek(arr, state.settings, totalRestHoursInWeek(state.rests, weekKey));
       ot += cw.ot;
       credit += cw.credit;
     });
@@ -3243,9 +3254,10 @@
   function renderFormula(w){
     var s = state.settings;
     var out = '';
+    var restPart = w.rest > 0 ? ' + ' + fmtH(w.rest) + ' repos' : '';
     if (s.mode === 'actual'){
       out =
-        '<div class="fstep"><span class="fk">Heures réelles</span><span class="fv">' + fmtH(w.worked) + ' − seuil ' + fmtCoef(s.threshold) + ' h = <b>' + fmtH(w.ot) + '</b> supp.</span></div>' +
+        '<div class="fstep"><span class="fk">Heures comptées</span><span class="fv">' + fmtH(w.worked) + restPart + (w.rest > 0 ? ' = ' + fmtH(w.basis) : '') + ' − seuil ' + fmtCoef(s.threshold) + ' h = <b>' + fmtH(w.ot) + '</b> supp.</span></div>' +
         '<span class="farrow">' + arrowSvg() + '</span>' +
         '<div class="fstep"><span class="fk">Repos supp.</span><span class="fv">' + fmtH(w.ot) + ' × ' + fmtCoef(s.otCoef) + ' = <b>' + fmtH(w.ot * s.otCoef) + '</b></span></div>' +
         '<span class="farrow">' + arrowSvg() + '</span>' +
@@ -3254,9 +3266,9 @@
         '<div class="fstep"><span class="fk">Repos acquis</span><span class="fv"><b>' + fmtH(w.credit) + '</b> cette semaine</span></div>';
     } else {
       out =
-        '<div class="fstep"><span class="fk">Base majorée</span><span class="fv">' + fmtH(w.day) + ' jour + ' + fmtH(w.night) + ' nuit × ' + fmtCoef(s.nightCoef) + ' = <b>' + fmtH(w.majorated) + '</b></span></div>' +
+        '<div class="fstep"><span class="fk">Base majorée</span><span class="fv">' + fmtH(w.day) + ' jour + ' + fmtH(w.night) + ' nuit × ' + fmtCoef(s.nightCoef) + restPart + ' = <b>' + fmtH(w.basis) + '</b></span></div>' +
         '<span class="farrow">' + arrowSvg() + '</span>' +
-        '<div class="fstep"><span class="fk">Heures supp.</span><span class="fv">' + fmtH(w.majorated) + ' − ' + fmtCoef(s.threshold) + ' h = <b>' + fmtH(w.ot) + '</b></span></div>' +
+        '<div class="fstep"><span class="fk">Heures supp.</span><span class="fv">' + fmtH(w.basis) + ' − ' + fmtCoef(s.threshold) + ' h = <b>' + fmtH(w.ot) + '</b></span></div>' +
         '<span class="farrow">' + arrowSvg() + '</span>' +
         '<div class="fstep"><span class="fk">Repos acquis</span><span class="fv">' + fmtH(w.ot) + ' × ' + fmtCoef(s.otCoef) + ' = <b>' + fmtH(w.credit) + '</b></span></div>';
     }
@@ -3276,7 +3288,7 @@
     els.barOt.style.width = otW + '%';
     els.barMark.style.left = (threshold / scale * 100) + '%';
     els.barMark.style.opacity = w.basis > threshold ? '0' : '.45';
-    els.barCaptionLeft.innerHTML = '<b>' + fmtHM(w.basis) + '</b> comptabilisées';
+    els.barCaptionLeft.innerHTML = '<b>' + fmtHM(w.basis) + '</b> comptabilisées' + (w.rest > 0 ? ' · dont ' + fmtHM(w.rest) + ' repos' : '');
     els.barCaptionRight.innerHTML = w.ot > 0
       ? '<b>' + fmtH(w.ot) + '</b> au-delà du seuil de ' + fmtCoef(threshold) + ' h'
       : 'seuil de ' + fmtCoef(threshold) + ' h';

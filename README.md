@@ -25,6 +25,8 @@ L'export d'une sauvegarde fonctionne dans tous les navigateurs récents (Chrome,
 → 42,50 − 35 = 7,50 h supp.  
 → 7,50 × 1,25 = **9,375 h de repos acquis**
 
+Les heures de repos posées (y compris les journées off) comptent dans le total de la semaine avant le calcul des heures supplémentaires. Exemple : 29 h travaillées + 8 h de repos = 37 h ; les 2 h au-delà de 35 h ouvrent droit à 2,50 h de repos acquis, puis les 8 h posées sont déduites du solde.
+
 **Pause** : elle est retirée en priorité des heures de jour. Les heures de nuit restent entières.  
 Exemple : 08h00 → 01h00 avec 1 h de pause = 16 h travaillées, dont **1 h de nuit**.
 
@@ -102,7 +104,7 @@ Les données sont stockées dans votre projet Supabase, accessibles uniquement p
    - Une fin avant le début signifie que la vacation passe minuit.
    - Pour une journée complète de repos, cochez **Off** : plus besoin de saisir 09h–09h, la durée habituelle du jour est automatiquement déduite des repos.
    - Vert = journée habituelle complète, orangé = journée incomplète ou décalée, violet = journée incomplète avec repos le même jour, rouge = repos à vérifier (incohérence avec la journée habituelle).
-2. **Repos pris** : saisissez les heures de repos posées ; elles sont déduites du solde et rappelées sur la ligne de la journée concernée.
+2. **Repos pris** : saisissez les heures de repos posées ; elles comptent dans le total de la semaine avant le calcul des heures supplémentaires, puis sont déduites du solde et rappelées sur la ligne de la journée concernée.
 3. **Période** : choisissez **Semaine**, **Mois** ou **Année** en haut à droite. Les flèches ‹ › font défiler la période et « Aujourd'hui » revient à la période en cours.
    - En vue semaine, le numéro est modifiable : saisissez-le et appuyez sur **Entrée**. Une semaine inexistante pour l'année est refusée et la semaine affichée reste inchangée.
 4. **Réglages** (roue dentée) : calcul, horaires habituels et règles détaillées.
