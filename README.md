@@ -16,7 +16,8 @@ L'export d'une sauvegarde fonctionne dans tous les navigateurs récents (Chrome,
 |---|---|
 | Seuil hebdomadaire | 35 h (semaine du lundi au dimanche) |
 | Heures supplémentaires | au-delà du seuil |
-| Majoration heures supp. | × 1,25, converties en **repos** |
+| Majoration 36e–43e heure | × 1,25 (25 %), soit 1 h 15 de repos par heure |
+| Majoration dès la 44e heure | × 1,50 (50 %), soit 1 h 30 de repos par heure |
 | Majoration nuit | 00h00 → 06h00, × 1,25 |
 | Ordre de calcul | nuit d'abord, puis HS sur le total majoré |
 
@@ -24,6 +25,8 @@ L'export d'une sauvegarde fonctionne dans tous les navigateurs récents (Chrome,
 → 30 + (10 × 1,25) = 42,50 h  
 → 42,50 − 35 = 7,50 h supp.  
 → 7,50 × 1,25 = **9,375 h de repos acquis**
+
+**Au-delà de 8 h supp.** : 50 h comptabilisées → 50 − 35 = 15 h supp. → 8 × 1,25 + 7 × 1,50 = 10 + 10,50 = **20,50 h de repos acquis**
 
 Les heures de repos posées (y compris les journées off) comptent dans le total de la semaine avant le calcul des heures supplémentaires. Exemple : 29 h travaillées + 8 h de repos = 37 h ; les 2 h au-delà de 35 h ouvrent droit à 2,50 h de repos acquis, puis les 8 h posées sont déduites du solde.
 
