@@ -28,7 +28,7 @@ L'export d'une sauvegarde fonctionne dans tous les navigateurs récents (Chrome,
 
 **Au-delà de 8 h supp.** : 50 h comptabilisées → 50 − 35 = 15 h supp. → 8 × 1,25 + 7 × 1,50 = 10 + 10,50 = **20,50 h de repos acquis**
 
-Les heures de repos posées (y compris les journées off) comptent dans le total de la semaine avant le calcul des heures supplémentaires. Exemple : 29 h travaillées + 8 h de repos = 37 h ; les 2 h au-delà de 35 h ouvrent droit à 2,50 h de repos acquis, puis les 8 h posées sont déduites du solde.
+Les heures de repos ne sont pas du travail effectif. Dans une même semaine, les heures faites au-delà de l'horaire habituel compensent d'abord, heure pour heure, les repos pris. Seul le reste des repos est déduit du solde. Exemple : 3 h en plus et 14 h de repos → 3 h compensées, 11 h déduites. Les heures au-delà de 35 h restent des heures supplémentaires majorées.
 
 **Pause** : elle est retirée en priorité des heures de jour. Les heures de nuit restent entières.  
 Exemple : 08h00 → 01h00 avec 1 h de pause = 16 h travaillées, dont **1 h de nuit**.
@@ -107,7 +107,7 @@ Les données sont stockées dans votre projet Supabase, accessibles uniquement p
    - Une fin avant le début signifie que la vacation passe minuit.
    - Pour une journée complète de repos, cochez **Off** : plus besoin de saisir 09h–09h, la durée habituelle du jour est automatiquement déduite des repos.
    - Vert = journée habituelle complète, orangé = journée incomplète ou décalée, violet = journée incomplète avec repos le même jour, rouge = repos à vérifier (incohérence avec la journée habituelle).
-2. **Repos pris** : saisissez les heures de repos posées ; elles comptent dans le total de la semaine avant le calcul des heures supplémentaires, puis sont déduites du solde et rappelées sur la ligne de la journée concernée.
+2. **Repos pris** : saisissez les heures de repos posées. Elles sont d'abord compensées par les heures faites au-delà de l'horaire habituel dans la même semaine ; seul le reste est déduit du solde et rappelé sur la ligne de la journée concernée.
 3. **Période** : choisissez **Semaine**, **Mois** ou **Année** en haut à droite. Les flèches ‹ › font défiler la période et « Aujourd'hui » revient à la période en cours.
    - En vue semaine, le numéro est modifiable : saisissez-le et appuyez sur **Entrée**. Une semaine inexistante pour l'année est refusée et la semaine affichée reste inchangée.
 4. **Réglages** (roue dentée) : calcul, horaires habituels et règles détaillées.
@@ -123,7 +123,7 @@ En vue semaine, le détail du calcul est affiché sous les compteurs : base majo
 - **Mois** : un calendrier affiche les heures travaillées de chaque jour, avec les mêmes couleurs que la vue semaine (dont le rouge si un repos est à vérifier). Un clic sur un jour ouvre sa semaine.
 - **Année** : un tableau récapitule les 12 mois (travaillé, nuit, heures supp., repos acquis, repos pris, solde) et un total annuel. Un clic sur un mois l'ouvre.
 
-Les heures supplémentaires et le repos acquis restent calculés **semaine par semaine**, comme dans le contrat. Ils sont rattachés au **lundi** de la semaine : le total d'un mois peut donc inclure quelques jours du mois voisin lorsqu'une semaine est à cheval. Les heures travaillées, la nuit et le repos pris sont, eux, comptés à leur date.
+Les heures supplémentaires, le repos acquis et les repos déduits restent calculés **semaine par semaine**, comme dans le contrat. Ils sont rattachés au **lundi** de la semaine : le total d'un mois peut donc inclure quelques jours du mois voisin lorsqu'une semaine est à cheval. Les heures travaillées et la nuit sont, elles, comptées à leur date.
 
 ## Limites
 
